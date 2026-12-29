@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Higiene: artefatos gerados e configuração local
+node_modules/
+.env
+application-local.properties
