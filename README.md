@@ -1,145 +1,93 @@
-# Sistema de Livraria - Full Stack
-![preview](./src/Screenshots/preview.png)
-## 📚 Sobre o Projeto
+# Sistema Livraria — Back-End
 
-Sistema de Livraria é uma aplicação full stack completa para gerenciamento de um acervo de livros. O projeto combina um backend robusto em **Spring Boot** com um frontend moderno em **Vite**, oferecendo uma experiência integrada para consulta e gerenciamento de livros.
+![Preview do Sistema Livraria](./src/Screenshots/preview.png)
 
-## 🎯 Funcionalidades
+API REST de um sistema de livraria, feita em Java com Spring Boot e MySQL. É o back-end do projeto full stack desenvolvido individualmente por [Jayme Santos](https://github.com/jaime2003santos25-hash); a interface fica em [Sistema-Livraria-FrontEnd](https://github.com/jaime2003santos25-hash/Sistema-Livraria-FrontEnd).
 
-- ✅ **Listagem de Livros**: Consulte todos os livros disponíveis no acervo
-- ✅ **Categorias**: Organize livros por categorias
-- ✅ **Informações Detalhadas**: Título, autor, preço e categoria
-- ✅ **API REST**: Backend com endpoints bem definidos
-- ✅ **Frontend Responsivo**: Interface moderna e intuitiva
+## O problema
 
-## 🛠️ Tecnologias
+Gerenciar o acervo de uma livraria com uma API organizada — separando controller, modelo e acesso a dados — e expor os livros para um front-end React consumir via HTTP, em vez de dados fixos na tela.
 
-### Backend
-- **Spring Boot** 3.3.0 - Framework web Java
-- **Java** 17 - Linguagem de programação
-- **Spring Web** - Desenvolvimento de APIs REST
-- **Spring JDBC** - Acesso a dados
-- **MySQL Connector** - Driver para banco de dados MySQL
+## Funcionalidades
 
-### Frontend
-- **Vite** - Ferramenta de build rápida
-- **JavaScript/TypeScript** - Desenvolvimento frontend
+- Listagem de livros do acervo via API REST
+- Livros com título, autor, preço e categoria
+- Persistência em MySQL, com acesso a dados via JDBC (DAO)
+- CORS configurado para o front-end local (`http://localhost:5173`)
 
-### Banco de Dados
-- **MySQL** - Sistema gerenciador de banco de dados relacional
+## Stack
 
-## 📋 Estrutura do Projeto
+- Java 17
+- Spring Boot 3.3.0 (Spring Web e Spring JDBC)
+- MySQL (driver `mysql-connector-j`)
+- Maven (wrapper incluído no repositório)
 
-```
-Sistema_Livraria_Back_Front_Jayme/
+## Estrutura
+
+```text
+Sistema-Livraria-Back-End/
 ├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   ├── autor/              # Classe para representar autores
-│   │   │   ├── categoria/          # Classe para categorias
-│   │   │   ├── conexao/            # Configuração de conexão com BD
-│   │   │   ├── controller/         # Controllers REST (LivroController)
-│   │   │   ├── livraria/           # Classes principais (Main, LivroDAO, ListarLivros)
-│   │   │   └── livro/              # Modelo de dados (Livro.java)
-│   │   └── resources/
-│   │       ├── application.properties
-│   │       ├── static/             # Arquivos estáticos frontend
-│   │       └── templates/          # Templates HTML
-│   └── test/
-│       └── java/                   # Testes unitários
-├── pom.xml                         # Configuração Maven
-├── package.json                    # Dependências Node.js
-└── README.md                       # Este arquivo
+│   ├── main/java/       # controller REST, modelo Livro, DAO e conexão
+│   ├── main/resources/  # application.properties
+│   └── test/            # testes
+├── pom.xml
+└── mvnw                 # Maven Wrapper
 ```
 
-## 🚀 Como Executar
+## Como rodar
 
-### Pré-requisitos
-- Java 17 ou superior
-- Maven 3.6+
-- MySQL Server
-- Node.js (para o frontend)
+Pré-requisitos: JDK 17 ou superior e MySQL Server.
 
-### Executar o Backend
+1. Crie o banco de dados no MySQL e ajuste as configurações de conexão em `src/main/resources/application.properties` para o seu ambiente local.
+2. Na raiz do projeto, suba a API:
 
 ```bash
-# Compilar com Maven
-mvn clean build
-
-# Executar a aplicação
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
-O backend estará disponível em: `http://localhost:8080`
+A API fica disponível em `http://localhost:8080`.
 
-### Endpoints da API
-
-- `GET /livros` - Lista todos os livros disponíveis
-
-### Executar o Frontend
+Para rodar os testes:
 
 ```bash
-# Instalar dependências
-npm install
-
-# Iniciar servidor de desenvolvimento
-npm run dev
+./mvnw test
 ```
 
-O frontend estará disponível em: `http://localhost:5173`
+> Os deploys antigos deste projeto não estão mais no ar. Para ver o sistema completo, rode este back-end e o [front-end](https://github.com/jaime2003santos25-hash/Sistema-Livraria-FrontEnd) localmente.
 
-## 📊 Modelo de Dados
+## Endpoint da API
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/livros` | Lista todos os livros do acervo |
+
+## Modelo de dados
 
 ### Livro
+
 | Campo | Tipo | Descrição |
-|-------|------|-----------|
-| idLivros | INT | ID único do livro (chave primária) |
-| titulo | VARCHAR | Título do livro |
-| autor | VARCHAR | Autor do livro |
-| preco | DECIMAL | Preço do livro |
-| categoria | VARCHAR | Categoria do livro |
+|---|---|---|
+| `idLivros` | INT | Identificador do livro (chave primária) |
+| `titulo` | VARCHAR | Título do livro |
+| `autor` | VARCHAR | Autor do livro |
+| `preco` | DECIMAL | Preço do livro |
+| `categoria` | VARCHAR | Categoria do livro |
 
-## 🔧 Configuração
+## Autor
 
-### application.properties
+Projeto desenvolvido individualmente por [Jayme Santos](https://github.com/jaime2003santos25-hash), do modelo de dados à integração com o front-end.
 
-O arquivo `src/main/resources/application.properties` contém as configurações da aplicação.
+## Aprendizados
 
-### CORS
+Modelagem de entidades e do banco, construção de endpoints REST, acesso a dados com JDBC/DAO, configuração de CORS e integração completa entre front-end e back-end.
 
-O backend está configurado para aceitar requisições do frontend em `http://localhost:5173`:
+## Próximos passos
 
-```java
-@CrossOrigin(origins = "http://localhost:5173")
-```
+- Remover a pasta `node_modules/` versionada e revisar o `.gitignore`
+- Ampliar os endpoints (cadastro, edição e exclusão de livros)
+- Validação de entrada e tratamento de erros
+- Documentação da API com Swagger/OpenAPI
 
-## 📦 Dependências Maven
+## Licença
 
-- spring-boot-starter-web
-- spring-boot-starter-jdbc
-- mysql-connector-j
-- spring-boot-starter-test
-
-## 🧪 Testes
-
-Execute os testes com:
-
-```bash
-mvn test
-```
-
-## 📝 Notas de Desenvolvimento
-
-- O projeto utiliza a arquitetura MVC com separação entre controller, modelo (model) e acesso a dados (DAO)
-- A conexão com o banco de dados é feita via JDBC
-- O frontend se comunica com o backend através de requisições HTTP GET
-
-## 👤 Autor
-
-Desenvolvido para demonstrar conceitos de full stack web development com Spring Boot e Vite.
-
-## 📄 Licença
-
-Este projeto está disponível para fins educacionais e de demonstração.
-
----
+MIT
